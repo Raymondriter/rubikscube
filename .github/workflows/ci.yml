@@ -1,0 +1,26 @@
+name: CI
+
+# Gate every pull request (and every push to master) on lint, typecheck,
+# and the unit suite — without deploying. deploy.yml already runs the same
+# checks on master pushes, but only as a prelude to a production deploy, so
+# PRs had no gate at all and a red master check arrived bundled with a
+# failed deploy. This workflow is the check-only half; deploy.yml keeps
+# its own gate so a direct push can never skip it.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
