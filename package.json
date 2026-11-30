@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "setup": "npm install",
     "build": "tsc -b && vite build",
     "build:portfolio": "tsc -b && vite build --mode portfolio --outDir dist-portfolio",
     "lint": "oxlint",
+    "typecheck": "tsc -b",
+    "check": "npm run lint && npm run typecheck && npm test",
     "test": "vitest run",
     "preview": "vite preview"
   },
